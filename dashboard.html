@@ -1,0 +1,45 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord -Gestion Hotelerie</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+         body { font-family: Arial; background: #f4f6f9; margin: 0 }
+    header { background: #0077cc; color: white; padding: 20px; text-align: center }
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    canvas { max-width: 100%; }
+    </style>
+  </head>
+  <body>
+    <header>
+        <h1> Hotel Mogador</h1>
+    </header>
+    <div class="dashboard">
+        <div class="card"><canvas id="chambresEtat"></canvas></div>
+  <div class="card"><canvas id="typesChambres"></canvas></div>
+  <div class="card"><canvas id="reservationsStatut"></canvas></div>
+  <div class="card"><canvas id="employesPoste"></canvas></div>
+  <div class="card"><canvas id="paiementMode"></canvas></div>
+    </div>
+    <script src="dashboard.js"></script>
+    <button onclick="logout()" style="float:right">Déconnexion</button>
+    <script src="auth.js"></script>
+  <script>
+  checkAuth();
+     </script>
+
+  </body>
+  </html>

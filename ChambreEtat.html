@@ -1,0 +1,54 @@
+  <!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Chambre - État</title>
+  <style>
+    body { font-family: Arial; margin: 30px }
+    .error { color: red; font-size: 14px }
+    table { width: 100%; margin-top: 15px }
+    button { margin: 2px }
+  </style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Gestion des États de Chambre</h2>
+
+<input type="text" id="search" placeholder="Rechercher..." onkeyup="searchChanged()">
+
+<form id="entityForm">
+  <input type="hidden" id="id">
+  <input type="text" id="libelle" placeholder="Libellé état"
+         oninput="validateInput(this,'errorLibelle')">
+  <span id="errorLibelle" class="error"></span><br><br>
+  <button type="submit">Enregistrer</button>
+</form>
+
+<br>
+Afficher :
+<select onchange="changePageSize(this.value)">
+  <option value="10">10</option>
+  <option value="25">25</option>
+  <option value="50">50</option>
+</select>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th onclick="sortByLibelle()">Libellé ⬍</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody id="tableBody"></tbody>
+</table>
+
+<div id="pagination"></div>
+
+<button onclick="exportCSV()">Export CSV</button>
+
+<script src="script (1).js"></script>
+<script>initEntity("chambreEtat");</script>
+
+</body>
+</html>
